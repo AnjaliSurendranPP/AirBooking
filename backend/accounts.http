@@ -1,0 +1,107 @@
+#Register user
+### 
+POST http://127.0.0.1:8000/api/auth/register/
+Content-Type: application/json
+
+{
+    "username": "anjali",
+    "email": "anjali@example.com",
+    "first_name": "Anjali",
+    "last_name": "PP",
+    "password": "Anjali12345"
+}
+
+#Login
+### 
+POST http://127.0.0.1:8000/api/auth/login/
+Content-Type: application/json
+
+{
+    "username": "anjalipp",
+    "password": "anjali123"
+}
+
+### Admin login
+
+POST http://127.0.0.1:8000/api/auth/login/
+Content-Type: application/json
+
+{
+    "username": "admin",
+    "password": "admin123"
+}
+
+### get Pending users
+GET http://127.0.0.1:8000/api/auth/admin/users/pending/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2ODM2MDIwLCJpYXQiOjE3OTY4MzU3MjAsImp0aSI6ImIxNTM2ZDFiNWNlMDQ4YWQ4NDcwMTk0MDJhNmFiN2M3IiwidXNlcl9pZCI6IjIifQ.wpOHig_1SrDRPQqjz9Fq3Q0i-PMeIIYh7udGC0tDAPU
+
+### Approve user
+POST http://127.0.0.1:8000/api/auth/admin/users/1/approve/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2ODM4NTQ3LCJpYXQiOjE3OTY4MzgyNDcsImp0aSI6IjVkNWMzZmUzN2QzODRjYTE4MzMyZDg2OTViOTY3NmMxIiwidXNlcl9pZCI6IjIifQ.rJwLJRcLaFsfSGhRSPYj9S3uTEBWJW3-qHZL0ULpUfk
+Content-Type: application/json
+
+{
+    "approval_status": "approved"
+}
+
+### Reject user
+POST http://127.0.0.1:8000/api/auth/admin/users/1/approve/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2ODM2MDIwLCJpYXQiOjE3OTY4MzU3MjAsImp0aSI6ImIxNTM2ZDFiNWNlMDQ4YWQ4NDcwMTk0MDJhNmFiN2M3IiwidXNlcl9pZCI6IjIifQ.wpOHig_1SrDRPQqjz9Fq3Q0i-PMeIIYh7udGC0tDAPU
+Content-Type: application/json
+
+{
+    "approval_status": "rejected"
+}
+
+###
+POST http://127.0.0.1:8000/api/admin/flights/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2ODM2Nzg4LCJpYXQiOjE3OTY4MzY0ODgsImp0aSI6IjI1MTk0MTczNGNmODRmY2FhOTUwNjRkZjQyNDA2ZDZhIiwidXNlcl9pZCI6IjIifQ.q8YKMKnOI2cNJxJZdNuJ28ooiwUYypmkn_w8Wyr1Hyo
+Content-Type: application/json
+
+{
+    "flight_number": "AI981",
+    "airline": "Air India",
+    "departure_airport": "Kozhikode",
+    "arrival_airport": "Dubai",
+    "departure_time": "2027-01-15T10:00:00Z",
+    "arrival_time": "2027-01-15T14:00:00Z",
+    "price": "12500.00",
+    "total_seats": 100,
+    "available_seats": 100,
+    "status": "on_time"
+}
+
+###
+GET http://127.0.0.1:8000/api/flights/search/?departure=Kozhikode&arrival=Dubai&date=2027-01-15
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2ODkyOTg4LCJpYXQiOjE3OTY4OTI2ODgsImp0aSI6ImJjZDcwYTQ4MTY3NjQ3ZWE4Y2Y3MDkxNWI0YTIzYTlhIiwidXNlcl9pZCI6IjIifQ.zfuNtOMNxNZpO4ghAIdXgd4WPzICJthJcKR7ApJBM20
+
+###
+GET http://127.0.0.1:8000/api/flights/search/?departure=Kozhikode
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2ODM2Nzg4LCJpYXQiOjE3OTY4MzY0ODgsImp0aSI6IjI1MTk0MTczNGNmODRmY2FhOTUwNjRkZjQyNDA2ZDZhIiwidXNlcl9pZCI6IjIifQ.q8YKMKnOI2cNJxJZdNuJ28ooiwUYypmkn_w8Wyr1Hyo
+
+###
+POST http://127.0.0.1:8000/api/bookings/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2ODM3Mzg4LCJpYXQiOjE3OTY4MzcwODgsImp0aSI6IjQ3Nzk5ODFjZWRjNDQ0YWJiM2E0OGJkOWVkYTEzNjE3IiwidXNlcl9pZCI6IjIifQ.ZKA4ocifWeO862Fs4aAo-dRFiHYvwy7iz3kF2tXnn4c
+Content-Type: application/json
+
+{
+    "flight": 1,
+    "number_of_seats": 2
+}
+
+###
+POST http://127.0.0.1:8000/api/bookings/1/pay/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2ODM3Mzg4LCJpYXQiOjE3OTY4MzcwODgsImp0aSI6IjQ3Nzk5ODFjZWRjNDQ0YWJiM2E0OGJkOWVkYTEzNjE3IiwidXNlcl9pZCI6IjIifQ.ZKA4ocifWeO862Fs4aAo-dRFiHYvwy7iz3kF2tXnn4c
+Content-Type: application/json
+
+{
+    "payment_result": "success"
+}
+
+###
+GET http://127.0.0.1:8000/api/bookings/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDU1MTk1LCJpYXQiOjE3OTcwNTQ4OTUsImp0aSI6ImUyNTA4OWM1NTFiNjQ2MDFhZWZmN2E4ZDIxYjlhZDBjIiwidXNlcl9pZCI6IjQifQ.Tet5G-4WTQuu1ISzCMecXCToWbuF_qrE0clm-m6gTuY
+
+###
+POST http://127.0.0.1:8000/api/bookings/4/cancel/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDU1MTk1LCJpYXQiOjE3OTcwNTQ4OTUsImp0aSI6ImUyNTA4OWM1NTFiNjQ2MDFhZWZmN2E4ZDIxYjlhZDBjIiwidXNlcl9pZCI6IjQifQ.Tet5G-4WTQuu1ISzCMecXCToWbuF_qrE0clm-m6gTuY
